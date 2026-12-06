@@ -31,3 +31,21 @@
 - documentation
 
 **Status:** `ACTIVE`
+
+**Deployment:** Static Web Deployment: Noodlestan Website
+
+**Language:** TypeScript
+
+**Engines:**
+
+- Node: `>= 22`
+
+**PackageManager:** `npm@10.2.3`
+
+**PackageFile:** `package.json`
+
+**Dependency Set:**
+
+- Dependency Set: Astro App
+
+**License:** License: Noodlestan 2026 MIT

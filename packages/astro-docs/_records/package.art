@@ -2,19 +2,19 @@
 
 ## Package: Astro Docs
 
-**Purpose:** Shared Astro docs components for all Noodlestan Astro sites.
+**Purpose:** Astro content collection and documentation for Noodlestan websites.
 
-**Description:** Owns shared Astro docs components for all Noodlestan Astro sites.
+**Description:** Shared documentation files and components for the Astro-based Noodlestan site, including content collections in MDX/Markdown formats.
 
 **Owner:** Project: Noodlestan Web
 
-**Namespace:** Namespace: Noodlestan Web
+**Repository:** Repository: Noodlestan Web
 
-**Author:** Noodlestan Collective
-
-**Path:** `packages/astro-docs/`
+**Path:** `packages/astro-docs`
 
 **Canonical Name:** `@noodlestan/astro-docs`
+
+**Code:** https://github.com/noodlestan/noodlestan-web/tree/main/packages/astro-docs
 
 **Published:** `true`
 
@@ -23,35 +23,27 @@
 **Keywords:**
 
 - astro
-- components
+- contents
 - documentation
+- mdx
+- markdown
+
+**Status:** `ACTIVE`
 
 **Deployment:** NPM Package Deployment: Astro Docs
 
-**Files:**
-
-- `src`
-- `LICENSE-MIT`
-- `README.md`
-- `CHANGELOG.md`
-
 **Language:** TypeScript
 
-**Main:** `./src/index.ts`
+**Engines:**
+
+- Node: `>= 22`
 
 **PackageManager:** `npm@10.2.3`
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
+**Dependency Set:**
 
-- Runtime:
-  - `@purrtrait/astro-components` @ `0.0.1`
-- Peer:
-  - `astro` @ `^7.4.2`
-- Dev:
-  - `@noodlestan/prettier-config-astro` @ `0.1.1`
-  - `prettier-plugin-astro` @ `1.1.0`
-  - `@purrception/lang-ts` @ `0.1.1`
+- Dependency Set: Astro Lib
 
 **License:** License: Noodlestan 2026 MIT

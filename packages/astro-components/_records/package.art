@@ -1,20 +1,20 @@
 # Module
 
-## Package: Noodlestan Astro Components
+## Package: Astro Components
 
-**Purpose:** Provide reusable Noodlestan components and the minimal CSS token required by Noodlestan websites.
+**Purpose:** Shared Astro-based UI components for Noodlestan websites.
 
-**Description:** Astro workspace package with components, stylesheet export, and usage instructions defined by the components specification.
+**Description:** Reusable Astro component library for building Astro sites in the Noodlestan ecosystem.
 
 **Owner:** Project: Noodlestan Web
 
-**Namespace:** Namespace: Noodlestan Web
+**Repository:** Repository: Noodlestan Web
 
-**Author:** Noodlestan Collective
-
-**Path:** `$PROJECT/packages/astro-components/`
+**Path:** `packages/astro-components`
 
 **Canonical Name:** `@noodlestan/astro-components`
+
+**Code:** https://github.com/noodlestan/noodlestan-web/tree/main/packages/astro-components
 
 **Published:** `true`
 
@@ -24,30 +24,25 @@
 
 - astro
 - components
-- noodlestan
+- ui
+- library
 
-**Deployment:** NPM Package Deployment: Noodlestan Common Components
+**Status:** `ACTIVE`
 
-**Files:**
-
-- `src`
-- `LICENSE-MIT`
-- `README.md`
+**Deployment:** NPM Package Deployment: Astro Components
 
 **Language:** TypeScript
 
-**Main:** `./src/index.ts`
+**Engines:**
+
+- Node: `>= 22`
 
 **PackageManager:** `npm@10.2.3`
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
+**Dependency Set:**
 
-- Peer:
-  - `astro` @ `^7.2.7`
-- Dev:
-  - `@noodlestan/prettier-config-astro` @ `0.1.0`
-  - `prettier-plugin-astro` @ `1.1.0`
+- Dependency Set: Astro Lib
 
 **License:** License: Noodlestan 2026 MIT
