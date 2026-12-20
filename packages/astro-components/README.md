@@ -71,6 +71,8 @@ This package provides Astro components and stylesheet source for use in Astro ap
 - **$** `npm run test` — Run tests (none yet)
 - **$** `npm run ci` — Run the package CI checks
 
-## Copyright (c) 2026 [Noodlestan](https://noodlestan.org/)
+## License
+
+Copyright (c) 2026 [Noodlestan](https://noodlestan.org/).
 
 Published under an [MIT license](https://noodlestan.mit-license.org/).
