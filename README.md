@@ -20,6 +20,7 @@ Repository of Noodlestan websites - typically built with Astro.
 - **$** `npm run turbo test` — Run tests in all packages.
 - **$** `npm run turbo lint` — Lint all packages (Prettier + ESLint).
 - **$** `npm run ci` — Run all CI scripts in all packages.
+- **$** `npm run peer:check` — Enforce Noodlestan Commons conventions.
 
 - **$** `npm run update-project-records` — Collects project records into `data/_records/project`.
 - **$** `npm run update-project-collection` — Generates collection for Astro `data/projects/collection.json`.
