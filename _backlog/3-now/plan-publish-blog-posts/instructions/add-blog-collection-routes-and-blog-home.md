@@ -16,7 +16,7 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/4-next/plan-publish-blog-posts/instructions/add-blog-collection-routes-and-blog-home__report.md`. No separate delegation record is created.
+3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/3-now/plan-publish-blog-posts/instructions/add-blog-collection-routes-and-blog-home__report.md`. No separate delegation record is created.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `add-blog-collection-routes-and-blog-home`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -65,7 +65,7 @@ Run from the `$WEB` root (monorepo): `npm ci` to install dependencies (only if `
 
 ### Verifying Step
 
-Run from `$APP`: `npm run lint:fix`, then `npm run lint`, then `npm run build`.
+Run from `$APP`: `npm run lint:fix`, then `npm run lint`, then `npm run build`. **First-time exception (iteration 2 only):** after Step 2 adds the `blog` collection, run `npx astro sync` from `$APP` once before the first `lint` — it regenerates the gitignored `.astro/content.d.ts` types so the `tsc` inside `lint` can see `CollectionEntry<'blog'>`; without it `lint` fails on stale types and the `build` that would regenerate them never runs. `astro sync` is idempotent; re-run it if a `blog`-collection type error ever appears.
 
 ### Verifying Completion
 
@@ -145,6 +145,8 @@ export const collections = {
 };
 ```
 
+Immediately after replacing `content.config.ts`, run `npx astro sync` from `$APP` to regenerate the content collection types (`.astro/content.d.ts`, gitignored) so the new `blog` collection is visible to TypeScript before Step 7's `lint` (`tsc`); sync is idempotent.
+
 Notes: `generateId` pins the entry `id` to the source filename without `.md` (the slug) — do not rely on the loader default. Frontmatter `date` values are unquoted `YYYY-MM-DD`, which the schema receives as `Date` via `z.date()`; a quoted date string or a wrong/missing key must fail the build — do not add fallbacks that mask schema errors.
 
 ### Step `3 / 9` — Create `src/lib/blog.ts` (shared published-posts selection)
@@ -156,12 +158,12 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
-/** Published posts: `date` not in the future, newest first. Used by every blog surface. */
+/** Published posts: publication `date` (UTC calendar date) not after the build date (UTC calendar date), newest first. Used by every blog surface. Calendar-date comparison via `formatPostDate` below — not raw instants — so a post dated today is published all day today (UTC), never day-shifted by timezone. */
 export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const now = new Date();
+  const today = formatPostDate(new Date());
   const posts = await getCollection('blog');
   return posts
-    .filter(post => post.data.date <= now)
+    .filter(post => formatPostDate(post.data.date) <= today)
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
@@ -377,7 +379,7 @@ The `ul`/`li` styles mirror `ProjectList.astro` (only the class name differs, so
 
 Goal: prove the collection validates, the build passes, and every expected route exists with the right head/body content.
 
-1. From `$APP` run the Verifying Step: `npm run lint:fix`, then `npm run lint`, then `npm run build`. All must exit clean. After `lint:fix`, check `git -C $WEB status --short`: it must show only this iteration's files (Step 9 list) plus the already-committed content files as unchanged; revert any unrelated reformatted file with `git -C $WEB checkout -- <path>` and note it in the report.
+1. From `$APP` run `npx astro sync` first (idempotent; regenerates types after the Step 2 collection change — required before `npm run lint`'s `tsc` can see `CollectionEntry<'blog'>`), then the Verifying Step: `npm run lint:fix`, then `npm run lint`, then `npm run build`. All must exit clean. **Baseline first:** before `lint:fix`, record `git -C $WEB status --short` — the working tree may already be dirty with unrelated work (at planning time: pre-existing `data/**` project-record updates), and those baseline-dirty paths are **never reverted and never staged** by this iteration. After `lint:fix`, re-run the status and compare against that baseline: it may show the baseline paths plus this iteration's files (Step 9 list), with the already-committed content files unchanged; revert with `git -C $WEB checkout -- <path>` **only** files newly modified by `lint:fix` during this step outside this iteration's files, and note any such revert in the report.
 2. Route existence (from `$APP`):
    - `test -f dist/blog/index.html`
    - `test -f dist/blog/hello-world/index.html`
@@ -388,12 +390,12 @@ Goal: prove the collection validates, the build passes, and every expected route
 3. Post-page content (spot-check every post page; commands from `$APP`):
    - `grep -q "<title>Hello World</title>" dist/blog/hello-world/index.html` (and the equivalent title for each of the other three posts)
    - `grep -q 'name="description" content="Hi, I am Andre.' dist/blog/hello-world/index.html` (meta description = `summary`; check each post against its own first body paragraph)
-   - `grep -c "<h1>" dist/blog/hello-world/index.html` outputs `1` (exactly one `<h1>` per post page — check all four)
+   - `grep -o '<h1[ >]' dist/blog/hello-world/index.html | wc -l` outputs `1` (exactly one `<h1>` per post page — check all four; `-o` counts occurrences, and the `[ >]` tolerates Astro's scoped `data-astro-cid-*` attribute, so never grep for the literal `<h1>`)
    - `grep -q 'datetime="2026-12-22"' dist/blog/hello-world/index.html` (assigned date under the title; check the other three dates `2026-12-15`, `2026-12-08`, `2026-12-01`)
    - `grep -q 'href="/blog/"' dist/blog/hello-world/index.html` (back-link present on every post page)
    - Each post page contains its `##` section headings (e.g. `grep -q "Why I rebooted Noodlestan alone in July 2026" dist/blog/hello-world/index.html`).
-4. Blog-home order (from `$APP`): line numbers of the four card links in `dist/blog/index.html` must ascend in newest-first order — `hello-world` first, then `how-artificial-is-noodlestan`, then `reading-paths-are-the-agents-runtime-interface`, then `why-planning-was-separated-from-implementation`:
-   `grep -n 'href="/blog/hello-world/"' dist/blog/index.html` (and likewise for the other three slugs; compare the line numbers).
+4. Blog-home order (from `$APP`): **byte offsets** of the four card links in `dist/blog/index.html` must ascend in newest-first order — `hello-world` first, then `how-artificial-is-noodlestan`, then `reading-paths-are-the-agents-runtime-interface`, then `why-planning-was-separated-from-implementation`. Astro compresses the HTML onto essentially one line, so line numbers (`grep -n`) can never ascend — compare byte offsets (`grep -bo … | cut -d: -f1`) instead:
+   `grep -bo 'href="/blog/hello-world/"' dist/blog/index.html | cut -d: -f1` (likewise for the other three slugs; the four offsets must be strictly ascending in the order above. Slug hrefs cannot be confused with the `/blog/` nav/back links, which have no slug segment.)
 5. If any check fails, fix only this iteration's files and re-run from step 1. If the content schema rejects a committed post, STOP and REPORT A BLOCKER — do not edit the iteration-1 content files to make the schema pass.
 6. Run the repo gates from `$WEB` root: `npm run ci` and `npm run peer:check`. If a gate fails on a file outside this iteration's changes, STOP and REPORT A BLOCKER with the output.
 

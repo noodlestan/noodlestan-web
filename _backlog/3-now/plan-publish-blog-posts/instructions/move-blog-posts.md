@@ -16,7 +16,7 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/4-next/plan-publish-blog-posts/instructions/move-blog-posts__report.md`. No separate delegation record is created.
+3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/3-now/plan-publish-blog-posts/instructions/move-blog-posts__report.md`. No separate delegation record is created.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `move-blog-posts`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -119,6 +119,7 @@ Goal: confirm the four sources exist, the destination is empty, and fix the per-
      {body verbatim from the first body paragraph; no `#` title line}
      ```
 
+   - `title` and `summary` are always written as **double-quoted** YAML scalars — never single-quoted. This is load-bearing: in single-quoted YAML an apostrophe must be doubled, and source text contains apostrophes (e.g. `agent's`, `person's` in the reading-paths post), so a literal single-quoted line would be invalid YAML and would only fail later, in iteration 2's Astro sync. No source title/summary contains a double quote or a backslash, so double-quoting needs no other escaping.
    - Frontmatter contains **only** `title`, `summary`, `date`, `keywords` — no `order`, no `description`, no other keys. `date` is written unquoted (`date: 2026-12-22`).
 
 ### Step `2 / 7` — Move `hello-world`
@@ -141,6 +142,7 @@ Procedure and per-post checklist (identical in Steps 3–5, with each step's own
    - `grep -n '^# ' $APP/src/content/blog/hello-world.md` returns nothing (no duplicate `#` title; `##` headings remain).
    - `grep -n '\*\*Purpose:\*\*\|\*\*Description:\*\*\|\*\*Titles:\*\*\|\*\*Length:\*\*\|\*\*Tags:\*\*\|\*\*Status:\*\*' $APP/src/content/blog/hello-world.md` returns nothing (no preamble).
    - Frontmatter keys are exactly `title`, `summary`, `date`, `keywords` (read the lines between the two `---` markers).
+   - Raw frontmatter lines are valid YAML as written: `grep -n '^title:\|^summary:' $APP/src/content/blog/hello-world.md` shows **double-quoted** scalars (apostrophes inside double quotes are literal and safe); no single-quoted scalar contains an undoubled apostrophe.
    - `summary` text matches the first body paragraph of both the source and the copy, word for word.
    - `grep '^date:' $APP/src/content/blog/hello-world.md` shows `date: 2026-12-22`.
    - `grep -c '^  - ' $APP/src/content/blog/hello-world.md` is 4 (≤ 5) and the entries are the values above in order.
@@ -159,7 +161,7 @@ Apply the Step 2 procedure and checklist identically, with slug `how-artificial-
 
 Goal: create the checked copy `$APP/src/content/blog/reading-paths-are-the-agents-runtime-interface.md`.
 
-Values for this post: `title` = `Reading paths are the agent's runtime interface`; `date` = `2026-12-08`; `summary` = `An external measurement of one person's year of Claude Code use found that 99.81% of tokens were input. This article uses that measurement as a prompt to examine the files an agent must read before it can do usable work.`; `keywords` = `principles`, `context`, `documentation`, `tokens`, `knowledge` (5 — all source tags).
+Values for this post: `title` = `Reading paths are the agent's runtime interface`; `date` = `2026-12-08`; `summary` = `An external measurement of one person's year of Claude Code use found that 99.81% of tokens were input. This article uses that measurement as a prompt to examine the files an agent must read before it can do usable work.`; `keywords` = `principles`, `context`, `documentation`, `tokens`, `knowledge` (5 — all source tags). The written frontmatter lines for this post are exactly `title: "Reading paths are the agent's runtime interface"` and `summary: "An external measurement of one person's year of Claude Code use found that 99.81% of tokens were input. This article uses that measurement as a prompt to examine the files an agent must read before it can do usable work."` — double-quoted, so the apostrophes in `agent's`/`person's` are literal and need no doubling.
 
 Apply the Step 2 procedure and checklist identically, with this slug, source `$READY/reading-paths-are-the-agents-runtime-interface.md`, keyword count 5, and `date: 2026-12-08`. Proceed to Step 5 only when every check passes.
 
@@ -178,7 +180,7 @@ Goal: prove the four committed-to-be files are exactly the transformed posts and
 1. Confirm exactly four files exist: `ls $APP/src/content/blog/` lists `hello-world.md`, `how-artificial-is-noodlestan.md`, `reading-paths-are-the-agents-runtime-interface.md`, `why-planning-was-separated-from-implementation.md` and nothing else.
 2. Confirm `$MANAGEMENT` is untouched: `git -C $MANAGEMENT status --short` shows no changes from this iteration (ignore unrelated pre-existing changes; never edit `$MANAGEMENT`).
 3. Format only the new files from `$APP`: `npx prettier --write src/content/blog/hello-world.md src/content/blog/how-artificial-is-noodlestan.md src/content/blog/reading-paths-are-the-agents-runtime-interface.md src/content/blog/why-planning-was-separated-from-implementation.md`. Then re-run the Step 2 greps on all four files (preamble/`#` greps return nothing; dates and keyword counts unchanged; `summary` still matches each first body paragraph).
-4. Run the app Verifying Step from `$APP`: `npm run lint:fix`, then `npm run lint`, then `npm run build`. After `lint:fix`, run `git -C $WEB status --short`: if it reformatted any file outside `$APP/src/content/blog/`, revert that file with `git -C $WEB checkout -- <path>` and note it in the report — this iteration must not change unrelated files. The build must complete (the `blog` collection does not exist yet; schema validation happens in iteration 2).
+4. Run the app Verifying Step from `$APP`: `npm run lint:fix`, then `npm run lint`, then `npm run build`. **Baseline first:** before `lint:fix`, record `git -C $WEB status --short` — the working tree may already be dirty with unrelated work (at planning time: pre-existing `data/**` project-record updates), and those baseline-dirty paths are **never reverted and never staged** by this iteration. After `lint:fix`, re-run `git -C $WEB status --short` and compare against that baseline: revert with `git -C $WEB checkout -- <path>` **only** files newly modified by `lint:fix` during this step outside `$APP/src/content/blog/`, and note any such revert in the report. The build must complete (the `blog` collection does not exist yet; schema validation happens in iteration 2).
 5. Run the repo gates from `$WEB` root: `npm run ci` and `npm run peer:check`. If a gate fails on a file outside this iteration's four files, STOP and REPORT A BLOCKER with the output — do not fix, stage, or revert unrelated work.
 
 ---

@@ -16,7 +16,7 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 1. Summarise the current context, asking: are you reporting completion or a BLOCKER?
 2. Gather the evidence of changes made and outcomes achieved, or the blocker error details.
-3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/4-next/plan-publish-blog-posts/instructions/add-homepage-blog-summary__report.md`. No separate delegation record is created.
+3. Use the `render-template` skill with the `$WORKSPACE/.agents/domains/plans/templates/instructions-report.tart` to render your report and write it next to this instruction file: `$WEB/_backlog/3-now/plan-publish-blog-posts/instructions/add-homepage-blog-summary__report.md`. No separate delegation record is created.
 4. If your prompt included a `DIRECTIVE FEEDBACK:` include the feedback sections in the rendered report.
 5. Generate the response and send it back to the delegator.
 6. Keep the response terse per the Working Agreements: happy face + up to 3 bullet points (done `add-homepage-blog-summary`, created `{artefacts}`, thumbs up). The full trail lives in the report file; never repeat it in chat.
@@ -211,15 +211,15 @@ Make no other change to the file (styles unchanged).
 
 Goal: prove the home section renders in the right place with the right cards, and nothing else regressed.
 
-1. From `$APP` run the Verifying Step: `npm run lint:fix`, then `npm run lint`, then `npm run build`. All must exit clean. After `lint:fix`, check `git -C $WEB status --short`: it must show only this iteration's files (Step 7 list); revert any unrelated reformatted file with `git -C $WEB checkout -- <path>` and note it in the report.
-2. Section order in built home page (from `$APP`): `grep -n 'id="hero"\|id="blog"\|id="projects"' dist/index.html` — the line numbers must ascend hero < blog < projects. (`Projects` has no conflicting `id="blog"`; `Workflows`/`Contributing`/`About` follow by construction — spot-check `grep -q 'id="workflows"' dist/index.html`, `grep -q 'id="contributing"' dist/index.html`, `grep -q 'id="about"' dist/index.html`.)
+1. From `$APP` run `npx astro sync` (idempotent; the `blog` types were generated in iteration 2 — re-run it if `lint`'s `tsc` reports a `CollectionEntry<'blog'>` error), then the Verifying Step: `npm run lint:fix`, then `npm run lint`, then `npm run build`. All must exit clean. **Baseline first:** before `lint:fix`, record `git -C $WEB status --short` — the working tree may already be dirty with unrelated work (at planning time: pre-existing `data/**` project-record updates), and those baseline-dirty paths are **never reverted and never staged** by this iteration. After `lint:fix`, re-run the status and compare against that baseline: it may show the baseline paths plus this iteration's files (Step 7 list); revert with `git -C $WEB checkout -- <path>` **only** files newly modified by `lint:fix` during this step outside this iteration's files, and note any such revert in the report.
+2. Section order in built home page (from `$APP`): compare **byte offsets** (`grep -bo 'id="hero"' dist/index.html | cut -d: -f1`, likewise `id="blog"` and `id="projects"`) — the offsets must ascend hero < blog < projects. (Astro compresses the HTML onto essentially one line, so line numbers can never ascend; `Projects` has no conflicting `id="blog"`; `Workflows`/`Contributing`/`About` follow by construction — spot-check `grep -q 'id="workflows"' dist/index.html`, `grep -q 'id="contributing"' dist/index.html`, `grep -q 'id="about"' dist/index.html`.)
 3. Cards on the home page (from `$APP`):
    - Each post card link appears exactly once: `grep -o 'href="/blog/hello-world/"' dist/index.html | wc -l` outputs `1` (likewise `how-artificial-is-noodlestan`, `reading-paths-are-the-agents-runtime-interface`, `why-planning-was-separated-from-implementation` — four published posts, so four cards, ≤ five).
-   - Newest-first: in `grep -n 'href="/blog/' dist/index.html`, the first occurrences ascend hello-world → how-artificial-is-noodlestan → reading-paths-are-the-agents-runtime-interface → why-planning-was-separated-from-implementation.
+   - Newest-first: the **byte offsets** of the slug hrefs ascend hello-world → how-artificial-is-noodlestan → reading-paths-are-the-agents-runtime-interface → why-planning-was-separated-from-implementation — per slug, `grep -bo 'href="/blog/hello-world/"' dist/index.html | cut -d: -f1` (likewise for the other three; compressed one-line HTML means byte offsets, never line numbers; ignore `href="/blog/"` links, which carry no slug).
    - Blog-home link present: `grep -q 'href="/blog/"' dist/index.html`.
    - Card content: each card shows linked title, `summary`, `datetime` date and ≤5 keywords — spot-check `grep -q 'datetime="2026-12-22"' dist/index.html` and one keyword list rendering (e.g. `grep -q 'collective' dist/index.html` counts only as a smoke check; read one card in the built HTML to confirm all four elements).
 4. Blog home and post routes still intact (from `$APP`): `test -f dist/blog/index.html`, `test -f dist/blog/hello-world/index.html` (and the other three slugs), and `grep -q 'href="/blog/hello-world/"' dist/blog/index.html`.
-5. Nav link (only if Step 4 was executed): `grep -q 'href="/blog/"' dist/index.html` already passes from the BlogList link; additionally confirm the header nav contains it: `grep -o '<a href="/blog/">Blog</a>' dist/index.html` outputs one match inside the site header nav. If Step 4 was skipped per the delegator's prompt, this sub-check is skipped and the skip is recorded in the report.
+5. Nav link (only if Step 4 was executed): `grep -q 'href="/blog/"' dist/index.html` already passes from the BlogList link; additionally confirm the header nav contains it: `grep -o 'href="/blog/"[^>]*>Blog<' dist/index.html` outputs exactly one match (Astro's scoped `data-astro-cid-*` attribute sits between `href` and `>`, so never grep for the literal `<a href="/blog/">Blog</a>`; the `Blog` link text distinguishes the nav link from BlogList's "Read all posts" link). If Step 4 was skipped per the delegator's prompt, this sub-check is skipped and the skip is recorded in the report.
 6. Run the repo gates from `$WEB` root: `npm run ci` and `npm run peer:check`. If a gate fails on a file outside this iteration's changes, STOP and REPORT A BLOCKER with the output.
 
 ### Step `6 / 7` — Future-dated fixture exclusion test on the home page (fixture never committed)
@@ -262,7 +262,7 @@ Goal: prove a future-dated post shows no home card (and still no route or blog-h
 ```
 build(noodlestan-web): Add home page `blog` summary section.
 
-- Add `BlogList`/`BlogItem` cards capped at five, linked to posts and `/blog/`.
+- Add `BlogList` rendering capped `BlogItem` cards, linked to posts and `/blog/`.
 - Render `BlogList` between `Hero` and `ProjectList` on the home page.
 ```
 
