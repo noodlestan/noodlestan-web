@@ -1,8 +1,17 @@
 ---
-import type { ConstantDeclaration } from '@purrception/lang-ts';
+import type {
+	ConstantDeclaration,
+	InterfaceDeclaration,
+	TypeExpressionDeclaration,
+} from '@purrception/lang-ts';
 
 import '../../../../src/styles/global.css';
-import { ConstantsSection, DocsBreadcrumbs, EntitiesSection } from '../../../../src/index.ts';
+import {
+	ConstantsSection,
+	DocsBreadcrumbs,
+	EntitiesSection,
+	TypesSection,
+} from '../../../../src/index.ts';
 
 const title = 'Noodlestan Astro Docs';
 
@@ -39,6 +48,41 @@ const constants: ConstantDeclaration[] = [
 		},
 	},
 ];
+const types: (InterfaceDeclaration | TypeExpressionDeclaration)[] = [
+	{
+		at: 'fixture.ts#ArtCodec',
+		lang: '@purrception/lang-ts',
+		name: 'ArtCodec',
+		private: false,
+		kind: 'interface',
+		node: {
+			description: 'Parses markdown to an ArtDocument and serializes it back.',
+			members: {
+				parse: {
+					description: 'Parses markdown into a document.',
+					type: { kind: 'ref', ref: 'ParseResult' },
+				},
+				options: {
+					optional: true,
+					type: { kind: 'primitive', primitive: 'string' },
+				},
+			},
+		},
+	},
+	{
+		at: 'fixture.ts#UserProps',
+		lang: '@purrception/lang-ts',
+		name: 'UserProps',
+		private: false,
+		kind: 'type',
+		node: {
+			kind: 'object',
+			members: {
+				name: { type: { kind: 'primitive', primitive: 'string' } },
+			},
+		},
+	},
+];
 ---
 
 <html lang="en">
@@ -64,5 +108,6 @@ const constants: ConstantDeclaration[] = [
 		/>
 		<EntitiesSection entities={entities} />
 		<ConstantsSection constants={constants} />
+		<TypesSection types={types} />
 	</body>
 </html>
