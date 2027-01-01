@@ -147,8 +147,8 @@ Execution happens in the `$WEB` checkout on its current branch; application work
 | Iteration / Instructions                                                                                               | Status    |
 | ---------------------------------------------------------------------------------------------------------------------- | --------- |
 | Iteration: Move Blog Posts `./instructions/move-blog-posts.md`                                                         | `DONE`    |
-| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `WORKING` |
-| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `READY`   |
+| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `DONE`    |
+| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `WORKING` |
 
 ### Iteration: Move Blog Posts
 
@@ -199,7 +199,7 @@ build(noodlestan-web): Add `blog` posts moved from management.
 
 **Id:** `add-blog-collection-routes-and-blog-home`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Define the `blog` collection with the future-date filter, publish one static page per published post at `/blog/{slug}/`, and publish the `/blog/` blog home listing all published posts.
 
@@ -224,9 +224,9 @@ build(noodlestan-web): Add `blog` posts moved from management.
 
 #### Commits:
 
-| ID                                         | Repository / Checkout / Branch           | Policy   | Hash  | Status     |
-| ------------------------------------------ | ---------------------------------------- | -------- | ----- | ---------- |
-| `add-blog-collection-routes-and-blog-home` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                         | Repository / Checkout / Branch           | Policy   | Hash      | Status      |
+| ------------------------------------------ | ---------------------------------------- | -------- | --------- | ----------- |
+| `add-blog-collection-routes-and-blog-home` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | `b3d5ddd` | `COMMITTED` |
 
 ##### Commit: `add-blog-collection-routes-and-blog-home`
 
@@ -246,7 +246,7 @@ build(noodlestan-web): Add `blog` collection, post routes and blog home.
 
 **Id:** `add-homepage-blog-summary`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Render the latest-five blog summary section on the home page, before the project list, linked to the blog home and post routes.
 
