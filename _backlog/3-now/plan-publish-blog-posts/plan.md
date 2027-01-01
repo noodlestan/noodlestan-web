@@ -2,7 +2,7 @@
 
 **ID:** `publish-blog-posts`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -144,17 +144,17 @@ Execution happens in the `$WEB` checkout on its current branch; application work
 
 ## Items:
 
-| Iteration / Instructions                                                                                               | Status  |
-| ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Move Blog Posts `./instructions/move-blog-posts.md`                                                         | `READY` |
-| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `READY` |
-| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `READY` |
+| Iteration / Instructions                                                                                               | Status    |
+| ---------------------------------------------------------------------------------------------------------------------- | --------- |
+| Iteration: Move Blog Posts `./instructions/move-blog-posts.md`                                                         | `DONE`    |
+| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `WORKING` |
+| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `READY`   |
 
 ### Iteration: Move Blog Posts
 
 **Id:** `move-blog-posts`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Manually move the four READY articles into `$APP/src/content/blog/`, one post at a time, stripped to pure content with frontmatter.
 
@@ -178,9 +178,9 @@ Execution happens in the `$WEB` checkout on its current branch; application work
 
 #### Commits:
 
-| ID                | Repository / Checkout / Branch           | Policy   | Hash  | Status     |
-| ----------------- | ---------------------------------------- | -------- | ----- | ---------- |
-| `move-blog-posts` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                | Repository / Checkout / Branch           | Policy   | Hash      | Status      |
+| ----------------- | ---------------------------------------- | -------- | --------- | ----------- |
+| `move-blog-posts` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | `8dc9588` | `COMMITTED` |
 
 ##### Commit: `move-blog-posts`
 
@@ -199,7 +199,7 @@ build(noodlestan-web): Add `blog` posts moved from management.
 
 **Id:** `add-blog-collection-routes-and-blog-home`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Purpose:** Define the `blog` collection with the future-date filter, publish one static page per published post at `/blog/{slug}/`, and publish the `/blog/` blog home listing all published posts.
 
