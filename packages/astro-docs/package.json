@@ -1,6 +1,6 @@
 {
   "name": "@noodlestan/astro-docs",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Shared Astro docs components for all Noodlestan Astro sites.",
   "keywords": [
     "astro",
