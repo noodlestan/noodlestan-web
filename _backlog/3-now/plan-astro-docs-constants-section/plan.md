@@ -127,11 +127,11 @@ Execution occurs from `$WORKSPACE/`; all work is performed in the Noodlestan Web
 
 ## Items:
 
-| Iteration / Instructions                                                                                   | Status  |
-| ---------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Add Constants Section `./instructions/add-constants-section.md`                                 | `READY` |
-| Iteration: Verify Interface Rendering in Types Section `./instructions/verify-types-section-interfaces.md` | `READY` |
-| Iteration: Release Astro Docs 0.0.2 `./instructions/release-astro-docs.md`                                 | `READY` |
+| Iteration / Instructions                                                                                   | Status |
+| ---------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Add Constants Section `./instructions/add-constants-section.md`                                 | `DONE` |
+| Iteration: Verify Interface Rendering in Types Section `./instructions/verify-types-section-interfaces.md` | `DONE` |
+| Iteration: Release Astro Docs 0.0.2 `./instructions/release-astro-docs.md`                                 | `DONE` |
 
 ### Iteration: Add Constants Section
 
@@ -162,9 +162,9 @@ Execution occurs from `$WORKSPACE/`; all work is performed in the Noodlestan Web
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch       | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------------ | -------- | ----- | ---------- |
-| `add-constants-section` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch       | Policy   | Hash      | Status      |
+| ----------------------- | ------------------------------------ | -------- | --------- | ----------- |
+| `add-constants-section` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | `41325e6` | `COMMITTED` |
 
 ##### Commit: `add-constants-section`
 
@@ -204,9 +204,9 @@ build(astro-docs): Add ConstantsSection component.
 
 #### Commits:
 
-| ID                                | Repository / Checkout / Branch       | Policy   | Hash  | Status     |
-| --------------------------------- | ------------------------------------ | -------- | ----- | ---------- |
-| `verify-types-section-interfaces` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                | Repository / Checkout / Branch       | Policy   | Hash      | Status      |
+| --------------------------------- | ------------------------------------ | -------- | --------- | ----------- |
+| `verify-types-section-interfaces` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | `9700ed3` | `COMMITTED` |
 
 ##### Commit: `verify-types-section-interfaces`
 
@@ -245,9 +245,9 @@ test(astro-docs): Cover interface declarations in the TypesSection fixture.
 
 #### Commits:
 
-| ID                   | Repository / Checkout / Branch       | Policy   | Hash  | Status     |
-| -------------------- | ------------------------------------ | -------- | ----- | ---------- |
-| `release-astro-docs` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                   | Repository / Checkout / Branch       | Policy   | Hash      | Status      |
+| -------------------- | ------------------------------------ | -------- | --------- | ----------- |
+| `release-astro-docs` | Noodlestan Web / `$PROJECT` / `main` | `NOPUSH` | `1134d70` | `COMMITTED` |
 
 ##### Commit: `release-astro-docs`
 
