@@ -1,0 +1,43 @@
+---
+import type { ConstantDeclaration } from '@purrception/lang-ts';
+import CodeBlock from '@purrtrait/astro-components/components/CodeBlock.astro';
+import JsDocBlock from '@purrtrait/astro-components/components/JsDocBlock.astro';
+
+import type { DocsResolveLink } from '../types';
+
+interface Props {
+	constants: ConstantDeclaration[];
+	resolveLink?: DocsResolveLink;
+}
+
+const { constants, resolveLink } = Astro.props;
+
+const publicConstants = constants.filter(declConstant => !declConstant.private);
+const privateConstants = constants.filter(declConstant => declConstant.private);
+---
+
+{publicConstants.length > 0 && (
+	<section>
+		<h2>Constants</h2>
+		{publicConstants.map(declConstant => (
+			<section>
+				<h3 id={declConstant.name}>{declConstant.name}</h3>
+				<JsDocBlock jsdoc={declConstant.node} resolveLink={resolveLink} />
+				<CodeBlock lang="ts" nodes={[declConstant]} />
+			</section>
+		))}
+	</section>
+)}
+
+{privateConstants.length > 0 && (
+	<section>
+		<h2>Private Constants</h2>
+		{privateConstants.map(declConstant => (
+			<section>
+				<h3 id={declConstant.name}>{declConstant.name} (private)</h3>
+				<JsDocBlock jsdoc={declConstant.node} resolveLink={resolveLink} />
+				<CodeBlock lang="ts" nodes={[declConstant]} />
+			</section>
+		))}
+	</section>
+)}

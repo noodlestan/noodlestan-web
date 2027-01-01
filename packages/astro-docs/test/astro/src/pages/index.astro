@@ -1,6 +1,8 @@
 ---
+import type { ConstantDeclaration } from '@purrception/lang-ts';
+
 import '../../../../src/styles/global.css';
-import { DocsBreadcrumbs, EntitiesSection } from '../../../../src/index.ts';
+import { ConstantsSection, DocsBreadcrumbs, EntitiesSection } from '../../../../src/index.ts';
 
 const title = 'Noodlestan Astro Docs';
 
@@ -9,6 +11,34 @@ const apiRoot = '/docs/api';
 const packageHref = (pkg: string) => `${apiRoot}/${pkg}`;
 const moduleHref = (pkg: string, mod: string) => `${packageHref(pkg)}/${mod}`;
 const entities = [{ href: `${apiRoot}/example/module/example`, label: 'module: example' }];
+const constants: ConstantDeclaration[] = [
+	{
+		at: 'fixture.ts#BLOCK_TYPES',
+		lang: '@purrception/lang-ts',
+		name: 'BLOCK_TYPES',
+		private: false,
+		kind: 'constant',
+		node: {
+			description: 'Block node types known to the parser.',
+			type: {
+				kind: 'ref',
+				ref: 'Set',
+				params: [{ kind: 'primitive', primitive: 'string' }],
+			},
+		},
+	},
+	{
+		at: 'fixture.ts#INTERNAL_FLAGS',
+		lang: '@purrception/lang-ts',
+		name: 'INTERNAL_FLAGS',
+		private: true,
+		kind: 'constant',
+		node: {
+			description: 'Internal feature flags.',
+			type: { kind: 'primitive', primitive: 'boolean' },
+		},
+	},
+];
 ---
 
 <html lang="en">
@@ -33,5 +63,6 @@ const entities = [{ href: `${apiRoot}/example/module/example`, label: 'module: e
 			ent="example"
 		/>
 		<EntitiesSection entities={entities} />
+		<ConstantsSection constants={constants} />
 	</body>
 </html>
