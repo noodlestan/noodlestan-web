@@ -146,6 +146,7 @@ Execution is coordinated from the Noodlestan Web checkout. Website work happens 
 | ----- | ------------------------- | ---------- |
 | `1`   | Project browsing features | `PLANNING` |
 | `2`   | Astro Components Package  | `DONE`     |
+| `3`   | Astro Docs Components     | `PLANNING` |
 
 ### Phase: 1 — Project browsing features
 
@@ -171,14 +172,27 @@ Execution is coordinated from the Noodlestan Web checkout. Website work happens 
 
 - None
 
+### Phase: 3 — Astro Docs Components
+
+**Goal:** Share documentation section components across Noodlestan Astro sites through `@noodlestan/astro-docs`.
+
+**Description:** Extend the shared docs package with the sections needed by consumers, starting with `ConstantsSection` for documented constants, verified against the Art MD docs audit.
+
+**Status:** `PLANNING`
+
+**Dependencies:**
+
+- None
+
 ---
 
 ## Items:
 
-| Phase | Resource / Record                                                                                           | Status |
-| ----- | ----------------------------------------------------------------------------------------------------------- | ------ |
-| `1`   | Plan: Search Projects POC `_backlog/1-done/plan-search-projects-poc/plan.md`                                | `DONE` |
-| `2`   | Plan: Create Noodlestan Astro Components Package `_backlog/1-done/plan-noodlestan-astro-components/plan.md` | `DONE` |
+| Phase | Resource / Record                                                                                           | Status  |
+| ----- | ----------------------------------------------------------------------------------------------------------- | ------- |
+| `1`   | Plan: Search Projects POC `_backlog/1-done/plan-search-projects-poc/plan.md`                                | `DONE`  |
+| `2`   | Plan: Create Noodlestan Astro Components Package `_backlog/1-done/plan-noodlestan-astro-components/plan.md` | `DONE`  |
+| `3`   | Plan: Astro-Docs Constants Section `_backlog/3-now/plan-astro-docs-constants-section/plan.md`               | `READY` |
 
 ## Work
 
