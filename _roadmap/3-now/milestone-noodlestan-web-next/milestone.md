@@ -193,6 +193,7 @@ Execution is coordinated from the Noodlestan Web checkout. Website work happens 
 | `1`   | Plan: Search Projects POC `_backlog/1-done/plan-search-projects-poc/plan.md`                                | `DONE`  |
 | `2`   | Plan: Create Noodlestan Astro Components Package `_backlog/1-done/plan-noodlestan-astro-components/plan.md` | `DONE`  |
 | `3`   | Plan: Astro-Docs Constants Section `_backlog/3-now/plan-astro-docs-constants-section/plan.md`               | `READY` |
+| `1`   | Plan: Publish Blog Posts `_backlog/4-next/plan-publish-blog-posts/plan.md`                                  | `READY` |
 
 ## Work
 
