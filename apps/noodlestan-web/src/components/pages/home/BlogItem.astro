@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../../../lib/blog';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const href = `/blog/${post.id}/`;
+const date = formatPostDate(post.data.date);
+const keywords = post.data.keywords.slice(0, 5);
+---
+
+<article>
+	<h3>
+		<a href={href}>{post.data.title}</a>
+	</h3>
+	<p>{post.data.summary}</p>
+	<p class="meta">
+		<time datetime={date}>{date}</time>
+	</p>
+	{keywords.length > 0 && (
+		<ul class="keywords">
+			{keywords.map(keyword => (
+				<li>{keyword}</li>
+			))}
+		</ul>
+	)}
+</article>
+
+<style>
+	article {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		height: 100%;
+		padding: 1.5rem 2rem;
+		background-color: var(--color-surface-bg);
+	}
+
+	h3 {
+		margin-block: 0;
+		line-height: 1.2;
+	}
+
+	p {
+		flex: 1;
+		min-height: 10rem;
+	}
+
+	.meta {
+		flex: none;
+		min-height: 0;
+	}
+
+	.keywords {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		column-gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

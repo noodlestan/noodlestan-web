@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getPublishedPosts, formatPostDate } from '../../lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getPublishedPosts();
+	return posts.map(post => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const content = {
+	title: post.data.title,
+	description: post.data.summary,
+};
+const date = formatPostDate(post.data.date);
+const keywords = post.data.keywords.slice(0, 5);
+---
+
+<PageLayout content={content}>
+	<section class="main-section">
+		<h1>{post.data.title}</h1>
+		<p class="meta">
+			<time datetime={date}>{date}</time>
+		</p>
+		{keywords.length > 0 && (
+			<ul class="keywords">
+				{keywords.map(keyword => (
+					<li>{keyword}</li>
+				))}
+			</ul>
+		)}
+		<div class="markdown">
+			<Content />
+		</div>
+		<p>
+			<a href="/blog/">Back to all posts</a>
+		</p>
+	</section>
+</PageLayout>
+
+<style>
+	.keywords {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		column-gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>
