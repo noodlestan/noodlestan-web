@@ -98,6 +98,20 @@
     }
   },
   {
+    "id": "noodlestan-commons",
+    "project": {
+      "name": "Noodlestan Commons",
+      "purpose": "Keep Noodlestan repositories and Registry views consistent.",
+      "description": "A suite of tools for publishing, validating, and curating the Noodlestan monorepo manifests, records, dependencies, and Registry data.",
+      "website": null,
+      "code": "https://github.com/noodlestan/commons",
+      "repository": "Repository: Commons",
+      "owner": "Project: Noodlestan Management",
+      "resources": [],
+      "private": false
+    }
+  },
+  {
     "id": "noodlestan-conventions",
     "project": {
       "name": "Noodlestan Conventions",
@@ -157,7 +171,7 @@
     "id": "purrfect",
     "project": {
       "name": "Purrfect",
-      "purpose": "Extract, compose, and expose metadata to support the discovery, interpretation, and operation of artefacts.",
+      "purpose": "Coordinate Purrfect projects, roadmap, docs and demos.",
       "description": "Collection of composable tools and abstractions for building metadata extraction pipelines, aggregations, indexes, visualizations, and metadata endpoints.",
       "website": null,
       "code": "https://github.com/noodlestan/purrfect",
@@ -168,10 +182,24 @@
     }
   },
   {
+    "id": "purrfiles",
+    "project": {
+      "name": "Purrfiles",
+      "purpose": "Define entity model and provide shared extraction tooling.",
+      "description": "Home of meta service, entity models, and the extraction tooling shared by Noodlestan docs sites.",
+      "website": null,
+      "code": "https://github.com/noodlestan/purrfiles",
+      "repository": "Repository: Purrfiles",
+      "owner": "Project: Noodlestan Management",
+      "resources": [],
+      "private": false
+    }
+  },
+  {
     "id": "purrpose",
     "project": {
       "name": "Purrpose",
-      "purpose": "In browser source code and metadata transformations.",
+      "purpose": "Transform source code and metadata in the browser.",
       "description": "Single-purpose utilities for in-browser transformations: JSX/TSX compilation, SolidJS JSX transform presets, and Shiki-based syntax highlighting.",
       "website": null,
       "code": "https://github.com/noodlestan/purrpose",
@@ -191,6 +219,34 @@
       "code": "https://github.com/noodlestan/purrtrait",
       "repository": "Repository: Purrtrait",
       "owner": "Project: Noodlestan Management",
+      "resources": [],
+      "private": false
+    }
+  },
+  {
+    "id": "registry",
+    "project": {
+      "name": "Registry",
+      "purpose": "Publish machine-consumable Noodlestan registry views of namespaces, repositories, and projects.",
+      "description": "Project hosting JSON views and their schemas, consumed through raw GitHub endpoints by the Commons Registry Peer and other tooling.",
+      "website": null,
+      "code": "https://github.com/noodlestan/registry",
+      "repository": "Repository: Registry",
+      "owner": "Project: Noodlestan Management",
+      "resources": [],
+      "private": false
+    }
+  },
+  {
+    "id": "stickfoo-project",
+    "project": {
+      "name": "Stickfoo Project",
+      "purpose": "Plan and coordinate the Stickfoo music applications and implementation packages.",
+      "description": "Project-level roadmap and application-specific planning artefacts for the Stickfoo family of music applications.",
+      "website": null,
+      "code": "https://github.com/noodlestan/stickfoo-project",
+      "repository": "Repository: Stickfoo Project",
+      "owner": "",
       "resources": [],
       "private": false
     }

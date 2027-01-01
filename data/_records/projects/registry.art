@@ -1,0 +1,33 @@
+# Module
+
+## Project: Registry
+
+**Purpose:** Publish machine-consumable Noodlestan registry views of namespaces, repositories, and projects.
+
+**Description:** Project hosting JSON views and their schemas, consumed through raw GitHub endpoints by the Commons Registry Peer and other tooling.
+
+**Owner:** Project: Noodlestan Management
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Registry
+
+**Code:** https://github.com/noodlestan/registry
+
+**Resources:**
+
+- WIP
+
+**Keywords:**
+
+- registry
+- governance
+- json-api
+
+**Private:** `false`
+
+**Management:** Managed in Project: Noodlestan Management
+
+**License:** License: Noodlestan 2026 MIT
+
+**Remote:** `noodlestan/registry`

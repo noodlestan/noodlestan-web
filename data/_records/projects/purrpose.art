@@ -2,7 +2,7 @@
 
 ## Project: Purrpose
 
-**Purpose:** In browser source code and metadata transformations.
+**Purpose:** Transform source code and metadata in the browser.
 
 **Description:** Single-purpose utilities for in-browser transformations: JSX/TSX compilation, SolidJS JSX transform presets, and Shiki-based syntax highlighting.
 
@@ -16,7 +16,9 @@
 
 **Resources:**
 
-- WIP
+- Package: Client Babel
+- Package: Client Babel Preset Solid JS
+- Package: Solid Shiki Service
 
 **Keywords:**
 

@@ -1,0 +1,36 @@
+# Module
+
+## Project: Purrfiles
+
+**Purpose:** Define entity model and provide shared extraction tooling.
+
+**Description:** Home of meta service, entity models, and the extraction tooling shared by Noodlestan docs sites.
+
+**Owner:** Project: Noodlestan Management
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Purrfiles
+
+**Code:** https://github.com/noodlestan/purrfiles
+
+**Resources:**
+
+- Package: Purrfiles Entities
+- Package: Purrfiles Extract
+
+**Keywords:**
+
+- metadata
+- extraction
+- entities
+- purrception
+- governance
+
+**Private:** `false`
+
+**Management:** Managed in Project: Noodlestan Management
+
+**License:** License: Noodlestan 2026 MIT
+
+**Remote:** `noodlestan/purrfiles`

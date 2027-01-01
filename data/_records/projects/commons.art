@@ -1,0 +1,37 @@
+# Module
+
+## Project: Noodlestan Commons
+
+**Purpose:** Keep Noodlestan repositories and Registry views consistent.
+
+**Description:** A suite of tools for publishing, validating, and curating the Noodlestan monorepo manifests, records, dependencies, and Registry data.
+
+**Owner:** Project: Noodlestan Management
+
+**Author:** Noodlestan Collective
+
+**Repository:** Repository: Commons
+
+**Code:** https://github.com/noodlestan/commons
+
+**Resources:**
+
+- Package: Commons Indexer
+- Package: Commons Peer
+
+**Keywords:**
+
+- commons
+- registry
+- indexer
+- peer
+- cli
+- tooling
+
+**Private:** `false`
+
+**Management:** Managed in Project: Noodlestan Management
+
+**License:** License: Noodlestan 2026 MIT
+
+**Remote:** `noodlestan/commons`

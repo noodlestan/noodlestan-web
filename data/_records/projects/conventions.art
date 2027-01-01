@@ -21,7 +21,16 @@
 - Package: SolidJS Conventions
 - Package: SCSS Conventions
 - Package: Commits Conventions
-- Package: Unit Tests Conventions
+- Package: TypeScript Testing Conventions
+- Package: Convention Package Conventions
+- Package: Package Conventions
+- Package: Repository Conventions
+- Package: Knowledge Conventions
+- Package: NPM Manifest Conventions
+- Package: Application Conventions
+- Package: Library Conventions
+- Package: Project Package Conventions
+- Package: Project Repository Conventions
 
 **Keywords:**
 

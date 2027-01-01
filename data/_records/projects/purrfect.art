@@ -2,7 +2,7 @@
 
 ## Project: Purrfect
 
-**Purpose:** Extract, compose, and expose metadata to support the discovery, interpretation, and operation of artefacts.
+**Purpose:** Coordinate Purrfect projects, roadmap, docs and demos.
 
 **Description:** Collection of composable tools and abstractions for building metadata extraction pipelines, aggregations, indexes, visualizations, and metadata endpoints.
 
@@ -28,7 +28,7 @@
 
 **Private:** `false`
 
-**Management:** Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap.
+**Management:** Uses Workflow: Roadmapping to host and manage the project roadmap, docs and demo applications.
 
 **License:** License: Noodlestan 2026 MIT
 

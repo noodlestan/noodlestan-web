@@ -16,7 +16,7 @@
 
 **Resources:**
 
-- Application: Art MD Website — [prod](http://art-md.noodlestan.org)
+- Project: Artificials Web — https://github.com/noodlestan/artificials-web
 - Application: Art JS Website (PLANNED)
 - Application: Art Works Website (PLANNED)
 - Project: Art MD — https://github.com/noodlestan/art-md
@@ -25,6 +25,7 @@
 - Project: Art Lib — https://github.com/noodlestan/art-lib
 - Project: Art Web — https://github.com/noodlestan/art-web (PLANNED)
 - Project: Art Domains — https://github.com/noodlestan/art-domains
+- Project: Art Rooms
 
 **Keywords:**
 
@@ -36,7 +37,7 @@
 
 **Private:** `false`
 
-**Management:** Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap. Manages application backlogs with Workflow: Planning Work.
+**Management:** Umbrella project; Coordinates other projects with Workflow: Roadmapping from one project-wide roadmap at the repository root. Planning for each project is maintained in its planning package under `plan/`, each with its own backlog.
 
 **License:** License: Noodlestan 2026 MIT
 
