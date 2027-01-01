@@ -2,7 +2,7 @@
 
 **ID:** `publish-blog-posts`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -144,11 +144,11 @@ Execution happens in the `$WEB` checkout on its current branch; application work
 
 ## Items:
 
-| Iteration / Instructions                                                                                               | Status    |
-| ---------------------------------------------------------------------------------------------------------------------- | --------- |
-| Iteration: Move Blog Posts `./instructions/move-blog-posts.md`                                                         | `DONE`    |
-| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `DONE`    |
-| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `WORKING` |
+| Iteration / Instructions                                                                                               | Status |
+| ---------------------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Move Blog Posts `./instructions/move-blog-posts.md`                                                         | `DONE` |
+| Iteration: Add Blog Collection, Post Routes and Blog Home `./instructions/add-blog-collection-routes-and-blog-home.md` | `DONE` |
+| Iteration: Add Home Page Blog Summary `./instructions/add-homepage-blog-summary.md`                                    | `DONE` |
 
 ### Iteration: Move Blog Posts
 
@@ -246,7 +246,7 @@ build(noodlestan-web): Add `blog` collection, post routes and blog home.
 
 **Id:** `add-homepage-blog-summary`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Purpose:** Render the latest-five blog summary section on the home page, before the project list, linked to the blog home and post routes.
 
@@ -269,9 +269,9 @@ build(noodlestan-web): Add `blog` collection, post routes and blog home.
 
 #### Commits:
 
-| ID                          | Repository / Checkout / Branch           | Policy   | Hash  | Status     |
-| --------------------------- | ---------------------------------------- | -------- | ----- | ---------- |
-| `add-homepage-blog-summary` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                          | Repository / Checkout / Branch           | Policy   | Hash      | Status      |
+| --------------------------- | ---------------------------------------- | -------- | --------- | ----------- |
+| `add-homepage-blog-summary` | Noodlestan Web / `$WEB` / current branch | `NOPUSH` | `0f07058` | `COMMITTED` |
 
 ##### Commit: `add-homepage-blog-summary`
 
