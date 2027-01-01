@@ -1,6 +1,7 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
 import Hero from '../components/pages/home/Hero.astro';
+import BlogList from '../components/pages/home/BlogList.astro';
 import ProjectList from '../components/pages/home/ProjectList.astro';
 import Workflows from '../components/pages/home/Workflows.astro';
 import Contributing from '../components/pages/home/Contributing.astro';
@@ -14,6 +15,7 @@ const content = {
 
 <HomeLayout content={content}>
 	<Hero />
+	<BlogList />
 	<ProjectList />
 	<Workflows />
 	<Contributing />
