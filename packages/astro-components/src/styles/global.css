@@ -30,13 +30,29 @@
   --text-size-normal: clamp(1rem, calc(1rem + (100vw - 5rem) * 0.00714), 1.25rem);
   /* 1: 1.25rem @ 5rem → 1.75rem @ 40rem */
   --text-size-large: clamp(1.25rem, calc(1.25rem + (100vw - 5rem) * 0.014286), 1.75rem);
-  --text-size-heading-1: 4rem;
+  /*
+    Two heading scales:
+    - --text-size-heading-* : the reading (markdown) scale, one step below the
+      original sizes, floored at body size (never below --text-size-body).
+    - --text-size-feature-* : the original giant sizes, for feature pages
+      (homepage `main.featurepage` only).
+  */
+  /* 1.5rem @ 5rem → 3rem @ 40rem (takeover target: former heading-3) */
+  --text-size-heading-1: clamp(1.5rem, calc(1.5rem + (100vw - 5rem) * 0.04285714), 3rem);
+  /* 1.25rem @ 5rem → 1.75rem @ 40rem (former heading-4) */
+  --text-size-heading-2: clamp(1.25rem, calc(1.25rem + (100vw - 5rem) * 0.014286), 1.75rem);
+  /* floored at body size: never smaller than --text-size-body (former heading-4's minimum) */
+  --text-size-heading-3: max(var(--text-size-body), 1.25rem);
+  --text-size-heading-4: max(var(--text-size-body), 1.25rem);
+
+  /* Feature scale — original giant sizes, unchanged. */
+  --text-size-feature-1: 4rem;
   /* 1.2rem @ 5rem → 4.5rem @ 60rem */
-  --text-size-heading-2: clamp(1.2rem, calc(1.2rem + (100vw - 5rem) * 0.094), 4.5rem);
-  /* 1: 1.5rem @ 5rem → 3rem @ 40rem */
-  --text-size-heading-3: clamp(1.5rem, calc(1.5rem + (100vw - 5rem) * 0.04285714), 3rem);
-  /* 1: 1.25rem @ 5rem → 1.75rem @ 40rem */
-  --text-size-heading-4: clamp(1.25rem, calc(1.25rem + (100vw - 5rem) * 0.014286), 1.75rem);
+  --text-size-feature-2: clamp(1.2rem, calc(1.2rem + (100vw - 5rem) * 0.094), 4.5rem);
+  /* 1.5rem @ 5rem → 3rem @ 40rem */
+  --text-size-feature-3: clamp(1.5rem, calc(1.5rem + (100vw - 5rem) * 0.04285714), 3rem);
+  /* 1.25rem @ 5rem → 1.75rem @ 40rem */
+  --text-size-feature-4: clamp(1.25rem, calc(1.25rem + (100vw - 5rem) * 0.014286), 1.75rem);
 
   --text-size-body: var(--text-size-normal);
   --text-size-hero-welcome: clamp(1.2rem, calc(1.2rem + (100vw - 5rem) * 0.06111), 4.5rem);
@@ -71,7 +87,7 @@ html,
 body {
   margin: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
@@ -127,23 +143,32 @@ a:visited {
   top: -5rem;
 }
 
-.markdown,
 .main-section {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
 
+/*
+  Headings are capped at the paragraph measure. `var(--text-max-width)` is
+  35em and em resolves against the heading's own font-size, so it would
+  scale up with the heading and never bind — calc(var(--text-size-body) * 35)
+  pins the same measure paragraphs (p, li) get.
+*/
+.markdown {
   h1 {
     margin-block-start: 1rem;
     font-weight: 700;
     font-size: var(--text-size-heading-1);
+    max-width: calc(var(--text-size-body) * 35);
   }
 
   h2 {
-    margin-block: 3rem 1.5rem;
+    margin-block: 1.75rem 0.875rem;
     font-size: var(--text-size-heading-2);
     color: var(--color-headings);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    max-width: calc(var(--text-size-body) * 35);
 
     em {
       font-weight: 300;
@@ -153,19 +178,21 @@ a:visited {
   }
 
   h3 {
-    margin-block: 2rem 1rem;
+    margin-block: 1.5rem 0.75rem;
     color: var(--color-headings);
     font-size: var(--text-size-heading-3);
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    max-width: calc(var(--text-size-body) * 35);
   }
 
   h4 {
-    margin-block: 1.5rem 0.75rem;
+    margin-block: 1rem 0.5rem;
     color: var(--color-headings);
     font-size: var(--text-size-heading-4);
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    max-width: calc(var(--text-size-body) * 35);
   }
 
   ul {

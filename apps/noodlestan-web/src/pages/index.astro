@@ -1,7 +1,7 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
 import Hero from '../components/pages/home/Hero.astro';
-import BlogList from '../components/pages/home/BlogList.astro';
+import BlogRoll from '../components/pages/home/BlogRoll.astro';
 import ProjectList from '../components/pages/home/ProjectList.astro';
 import Workflows from '../components/pages/home/Workflows.astro';
 import About from '../components/pages/home/About.astro';
@@ -13,9 +13,21 @@ const content = {
 };
 ---
 
-<HomeLayout content={content}>
+<HomeLayout content={content} featureHeadings>
 	<Hero />
-	<BlogList />
+	<section class="container main-section" id="blog">
+		<a class="main-anchor" id="blog-anchor" />
+		<h2>Blog</h2>
+		<div class="text-medium">
+			<p>
+				Notes on building Noodlestan in the open — how the projects are planned, built, and run.
+			</p>
+		</div>
+		<BlogRoll postCount={3} />
+		<p>
+			<a href="/blog/">Read all posts</a>
+		</p>
+	</section>
 	<ProjectList />
 	<Workflows />
 	<About />

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import BlogRoll from '../../components/pages/home/BlogRoll.astro';
 import { getPublishedPosts, formatPostDate } from '../../lib/blog';
 
 export async function getStaticPaths() {
@@ -23,34 +24,62 @@ const keywords = post.data.keywords.slice(0, 5);
 
 <PageLayout content={content}>
 	<section class="main-section">
-		<h1>{post.data.title}</h1>
+		<h1 class="title">{post.data.title}</h1>
 		<p class="meta">
 			<time datetime={date}>{date}</time>
 		</p>
 		{keywords.length > 0 && (
-			<ul class="keywords">
-				{keywords.map(keyword => (
-					<li>{keyword}</li>
+			<p class="published-under">
+				published under:
+				{keywords.map((keyword, index) => (
+					<Fragment>
+						{index > 0 && ', '}
+						{keyword}
+					</Fragment>
 				))}
-			</ul>
+			</p>
 		)}
 		<div class="markdown">
 			<Content />
 		</div>
-		<p>
-			<a href="/blog/">Back to all posts</a>
-		</p>
+		<div class="post-footer">
+			<h3>More from the blog</h3>
+			<BlogRoll excludeId={post.id} postCount={5} />
+			<p class="all-posts">
+				<a href="/blog/">All posts</a>
+			</p>
+		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.keywords {
+	.title {
+		/* Paragraph measure — see the .markdown heading note in astro-components
+		   global.css (35em would scale with the h1 font-size and never bind). */
+		max-width: calc(var(--text-size-body) * 35);
+	}
+
+	.meta {
+		color: var(--color-headings);
+	}
+
+	.published-under {
+		margin-block-start: 0;
+	}
+
+	.post-footer {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		gap: 0.5rem;
-		column-gap: 1rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		margin-block-start: 1.5rem;
+	}
+
+	.post-footer h3 {
+		margin-block-start: 0;
+	}
+
+	.all-posts {
+		margin-block-start: 0.5rem;
+		font-size: var(--text-size-large);
 	}
 </style>

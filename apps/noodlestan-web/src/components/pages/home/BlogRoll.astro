@@ -1,0 +1,76 @@
+---
+import { formatPostDate, getPublishedPosts } from '../../../lib/blog';
+
+interface Props {
+	/** Cap how many posts to show (omit for all published posts). */
+	postCount?: number;
+	/** Exclude a post by slug/id (e.g. the current post on post pages). */
+	excludeId?: string;
+}
+
+const { postCount, excludeId } = Astro.props;
+
+let posts = await getPublishedPosts();
+if (excludeId) {
+	posts = posts.filter(post => post.id !== excludeId);
+}
+if (postCount !== undefined) {
+	posts = posts.slice(0, postCount);
+}
+---
+
+<ul class="blog-roll">
+	{posts.map(post => (
+		<li>
+			<p class="roll-head">
+				<a class="roll-title" href={`/blog/${post.id}/`}>
+					{post.data.title}
+				</a>
+				<span class="roll-date">
+					<time datetime={formatPostDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
+				</span>
+			</p>
+			<p class="roll-summary">{post.data.summary}</p>
+		</li>
+	))}
+</ul>
+
+<style>
+	.blog-roll {
+		max-width: calc(var(--text-size-body) * 35);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin-block-start: 1.5rem;
+		list-style: none;
+	}
+
+	li:first-child {
+		margin-block-start: 0;
+	}
+
+	.roll-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		margin: 0;
+	}
+
+	.roll-title {
+		font-weight: 600;
+	}
+
+	.roll-date {
+		color: var(--color-headings);
+		font-size: var(--text-size-normal);
+		white-space: nowrap;
+	}
+
+	.roll-summary {
+		margin-block-start: 0.25rem;
+	}
+</style>

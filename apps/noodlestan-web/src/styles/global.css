@@ -40,10 +40,44 @@
     --color-page-bg: var(--palette-curcuma-000);
   }
 
-  .markdown,
-  .main-section {
+  /* Homepage-only giant heading scale — applied only when HomeLayout gets
+     the `featureHeadings` opt-in (main.featurepage); blog pages use the
+     scaled-down .markdown scale in astro-components global.css. */
+  main.featurepage {
+    h1 {
+      margin-block-start: 1rem;
+      font-weight: 700;
+      font-size: var(--text-size-feature-1);
+    }
+
     h2 {
+      margin-block: 3rem 1.5rem;
+      font-size: var(--text-size-feature-2);
+      color: var(--color-headings);
+      letter-spacing: -0.02em;
       text-transform: uppercase;
+
+      em {
+        font-weight: 300;
+        font-style: normal;
+        letter-spacing: var(--type-spacing-compact);
+      }
+    }
+
+    h3 {
+      margin-block: 2rem 1rem;
+      color: var(--color-headings);
+      font-size: var(--text-size-feature-3);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    h4 {
+      margin-block: 1.5rem 0.75rem;
+      color: var(--color-headings);
+      font-size: var(--text-size-feature-4);
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
   }
 }

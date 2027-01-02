@@ -11,9 +11,11 @@ interface Props {
 		title: string;
 		description: string;
 	};
+	/** Opt-in: apply the giant homepage heading scale (`.featurepage` in src/styles/global.css). */
+	featureHeadings?: boolean;
 }
 
-const { content } = Astro.props;
+const { content, featureHeadings } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +25,7 @@ const { content } = Astro.props;
 	</head>
 	<body>
 		<SiteHeader />
-		<main>
+		<main class:list={{ featurepage: featureHeadings }}>
 			<slot />
 		</main>
 		<SiteFooter />
@@ -31,7 +33,14 @@ const { content } = Astro.props;
 </html>
 
 <style>
+	:global(body) {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+	}
+
 	main {
+		flex: 1 0 auto;
 		padding-block-start: 8rem;
 		overflow-x: hidden;
 	}
